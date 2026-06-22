@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Reset Metabólico 14D</title>
+<meta name="description" content="Coloque o método de reset metabólico em prática: água, sono, movimento, alimentação e mindfulness em 14 dias. Funciona offline.">
+<meta name="theme-color" content="#2D6A4F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Reset 14D">
+<link id="manifestLink" rel="manifest">
+<link id="faviconLink" rel="icon" type="image/svg+xml">
+<link id="appleTouchIcon" rel="apple-touch-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   RESET METABÓLICO 14D — DESIGN TOKENS
+   Paleta herdada do e-book original (continuidade de marca)
+============================================================ */
+:root{
+  --verde-eucalipto:#2D6A4F;
+  --verde-menta:#52B788;
+  --verde-claro:#95D5B2;
+  --verde-bg:#F0FAF6;
+  --verde-bg2:#E8F7F0;
+  --verde-bg3:#D4ECE1;
+  --creme:#FFF8F0;
+  --creme2:#FAFBFC;
+  --cinza-escuro:#2C3E50;
+  --cinza-leve:#B0BEC5;
+  --branco:#FFFFFF;
+  --rosa:#E84C3D;
+
+  --p-agua:#4A90D9;
+  --p-agua-bg:#E8F1FB;
+  --p-sono:#8B6FCB;
+  --p-sono-bg:#F0EBFA;
+  --p-movimento:#52B788;
+  --p-movimento-bg:#E8F7F0;
+  --p-alimentacao:#E0962E;
+  --p-alimentacao-bg:#FBF0DF;
+  --p-mindfulness:#D9558E;
+  --p-mindfulness-bg:#FBE9F1;
+
+  --bg:var(--creme2);
+  --surface:var(--branco);
+  --text:var(--cinza-escuro);
+  --text-soft:var(--cinza-leve);
+  --border:#E4E9EC;
+  --shadow:0 2px 10px rgba(44,62,80,.06);
+  --shadow-lg:0 12px 32px rgba(44,62,80,.14);
+  --radius-sm:10px;
+  --radius:16px;
+  --radius-lg:24px;
+  --font-display:'Poppins',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --font-mono:'Space Mono',monospace;
+}
+html[data-theme="dark"]{
+  --bg:#15211B;
+  --surface:#1C2C24;
+  --text:#EAF3EE;
+  --text-soft:#84988C;
+  --border:#26392F;
+  --creme2:#1C2C24;
+  --shadow:0 2px 10px rgba(0,0,0,.3);
+  --shadow-lg:0 12px 32px rgba(0,0,0,.45);
+  --verde-bg:#1A2C23;
+  --verde-bg2:#1E332A;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font-body);
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+  transition:background .25s ease,color .25s ease;
+}
+button,input,select,textarea{font-family:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none}
+a{color:inherit}
+ul{list-style:none}
+img,svg{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--verde-menta);outline-offset:2px;border-radius:4px}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;color:var(--text)}
+.mono{font-family:var(--font-mono)}
+.hidden{display:none !important}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+/* ===== APP FRAME (desktop preview as phone) ===== */
+#app-outer{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  background:linear-gradient(180deg,var(--verde-bg3) 0%, var(--bg) 320px);
+}
+#app{
+  width:100%;
+  max-width:480px;
+  min-height:100vh;
+  background:var(--bg);
+  position:relative;
+  display:flex;
+  flex-direction:column;
+}
+@media (min-width:560px){
+  #app-outer{padding:32px 16px}
+  #app{
+    min-height:calc(100vh - 64px);
+    border-radius:36px;
+    overflow:hidden;
+    box-shadow:0 30px 80px rgba(20,40,30,.28);
+    border:8px solid var(--cinza-escuro);
+  }
+}
+
+/* ===== LOADING ===== */
+#loading-screen{
+  position:fixed;inset:0;z-index:999;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  background:linear-gradient(160deg,var(--verde-bg),var(--creme));
+}
+.loading-leaf{font-size:54px;animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(4deg)}}
+.loading-text{font-family:var(--font-mono);letter-spacing:.12em;text-transform:uppercase;font-size:12px;color:var(--verde-eucalipto)}
+
+/* ===== VIEW CONTAINERS ===== */
+.view{flex:1;display:flex;flex-direction:column;padding-bottom:96px;animation:fadein .25s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.screen-pad{padding:0 20px}
+
+/* ===== LANDING ===== */
+.landing-hero{
+  padding:56px 28px 32px;text-align:center;
+  background:radial-gradient(circle at 50% -10%, var(--verde-bg3), transparent 60%);
+}
+.brand-mark{
+  width:84px;height:84px;border-radius:26px;margin:0 auto 18px;
+  background:linear-gradient(145deg,var(--verde-menta),var(--verde-eucalipto));
+  display:flex;align-items:center;justify-content:center;font-size:40px;
+  box-shadow:var(--shadow-lg);
+}
+.landing-title{font-size:30px;letter-spacing:-.02em;margin-bottom:8px}
+.landing-sub{color:var(--text-soft);font-size:15px;max-width:280px;margin:0 auto}
+.feature-list{display:flex;flex-direction:column;gap:10px;margin:32px 0}
+.feature-row{
+  display:flex;align-items:center;gap:12px;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;
+  text-align:left;box-shadow:var(--shadow);
+}
+.feature-row .ico{font-size:22px;flex-shrink:0}
+.feature-row .ico-bg{
+  width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.feature-row strong{display:block;font-size:14px}
+.feature-row span{font-size:12px;color:var(--text-soft)}
+.landing-cta{padding:0 24px;display:flex;flex-direction:column;gap:10px}
+.landing-foot{text-align:center;padding:28px 20px;color:var(--text-soft);font-size:12px;font-family:var(--font-mono)}
+
+/* ===== BUTTONS ===== */
+.btn{
+  font-weight:600;border-radius:var(--radius-sm);padding:14px 20px;font-size:15px;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:transform .12s ease, box-shadow .2s ease, background .2s ease;width:100%;
+}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--verde-menta);color:#fff;box-shadow:0 8px 20px rgba(82,183,136,.35)}
+.btn-primary:hover{background:var(--verde-eucalipto)}
+.btn-outline{background:transparent;border:2px solid var(--verde-menta);color:var(--verde-eucalipto)}
+.btn-outline:hover{background:var(--verde-bg2)}
+.btn-ghost{background:transparent;color:var(--text-soft);font-weight:600}
+.btn-danger{background:var(--rosa);color:#fff}
+.btn-sm{padding:9px 14px;font-size:13px;width:auto}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-icon{width:38px;height:38px;border-radius:12px;background:var(--surface);border:1px solid var(--border);flex-shrink:0}
+
+/* ===== ONBOARDING ===== */
+.ob-header{padding:24px 20px 0}
+.ob-progress{display:flex;gap:6px;margin-bottom:24px}
+.ob-progress span{height:5px;flex:1;border-radius:4px;background:var(--border);transition:background .3s}
+.ob-progress span.done{background:var(--verde-menta)}
+.ob-step-label{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-soft);margin-bottom:6px}
+.ob-title{font-size:25px;margin-bottom:6px}
+.ob-desc{color:var(--text-soft);font-size:14px;margin-bottom:20px}
+.ob-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:0 20px 20px;box-shadow:var(--shadow)}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--text)}
+.field input[type=text],.field input[type=email],.field input[type=time],.field textarea,.field select{
+  width:100%;padding:12px 14px;border:2px solid var(--border);border-radius:10px;font-size:15px;background:var(--bg);color:var(--text);
+}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--verde-menta);outline:none}
+.goal-option{
+  display:flex;align-items:center;gap:12px;padding:14px;border:2px solid var(--border);
+  border-radius:12px;margin-bottom:10px;transition:all .15s;
+}
+.goal-option.selected{border-color:var(--verde-menta);background:var(--verde-bg2)}
+.goal-option .emoji{font-size:24px}
+.goal-option strong{font-size:14px;display:block}
+.goal-option p{font-size:12px;color:var(--text-soft)}
+.ob-footer{display:flex;gap:10px;padding:0 20px 30px;align-items:center}
+.reminder-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
+.reminder-row:last-child{border:none}
+
+/* ===== TOPBAR ===== */
+.topbar{
+  padding:20px 20px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+}
+.topbar .greet-label{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--verde-eucalipto);opacity:.8}
+.topbar h1{font-size:22px;margin-top:2px}
+.streak-badge{
+  display:flex;align-items:center;gap:5px;background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;padding:7px 12px;font-size:13px;font-weight:700;box-shadow:var(--shadow);white-space:nowrap;
+}
+
+/* ===== DAY STRIP ===== */
+.day-strip{display:flex;gap:7px;overflow-x:auto;padding:18px 20px 6px;scrollbar-width:none}
+.day-strip::-webkit-scrollbar{display:none}
+.day-dot{
+  flex-shrink:0;width:38px;height:46px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:var(--surface);border:2px solid var(--border);font-family:var(--font-mono);font-size:13px;font-weight:700;color:var(--text-soft);
+  transition:all .15s;
+}
+.day-dot .dn{font-size:14px}
+.day-dot .label{font-size:8px;letter-spacing:.05em;text-transform:uppercase}
+.day-dot.is-today{border-color:var(--verde-menta);color:var(--verde-eucalipto);box-shadow:0 0 0 3px var(--verde-bg2)}
+.day-dot.is-viewing:not(.is-today){border-color:var(--cinza-escuro)}
+.day-dot.is-done{background:var(--verde-menta);border-color:var(--verde-menta);color:#fff}
+.day-dot.is-locked{opacity:.35;pointer-events:none}
+
+/* ===== WHEEL HERO ===== */
+.wheel-wrap{position:relative;display:flex;flex-direction:column;align-items:center;padding:18px 20px 8px;overflow:hidden}
+.wheel-watermark{
+  position:absolute;top:-6px;font-family:var(--font-display);font-weight:800;font-size:130px;
+  color:var(--verde-eucalipto);opacity:.05;z-index:0;line-height:1;user-select:none;
+}
+.wheel-svg-box{position:relative;width:230px;height:230px;z-index:1}
+.wheel-center{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+}
+.wheel-pct{font-family:var(--font-display);font-weight:800;font-size:38px;color:var(--text)}
+.wheel-pct span{font-size:16px;color:var(--text-soft)}
+.wheel-sub{font-family:var(--font-mono);font-size:11px;color:var(--text-soft);margin-top:2px;letter-spacing:.04em}
+.wheel-phase{
+  margin-top:10px;font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  background:var(--verde-bg2);color:var(--verde-eucalipto);padding:6px 14px;border-radius:20px;
+}
+.wheel-locked-note{margin-top:10px;font-size:12px;color:var(--rosa);font-weight:600;text-align:center;padding:0 30px}
+.cycle-done-banner{
+  margin:16px 20px 0;background:linear-gradient(135deg,var(--verde-eucalipto),var(--verde-menta));color:#fff;
+  border-radius:var(--radius);padding:18px;text-align:center;
+}
+.cycle-done-banner h3{color:#fff;font-size:18px;margin-bottom:4px}
+.cycle-done-banner p{font-size:13px;opacity:.92;margin-bottom:14px}
+
+/* ===== PILLAR LIST ===== */
+.pillar-list{display:flex;flex-direction:column;gap:10px;padding:18px 20px}
+.pillar-row{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);transition:border-color .2s;
+}
+.pillar-row.done{border-color:var(--verde-menta)}
+.pillar-head{display:flex;align-items:center;gap:12px;padding:14px 16px;text-align:left;width:100%}
+.pillar-ico{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.pillar-info{flex:1;min-width:0}
+.pillar-info .pname{font-size:14px;font-weight:700}
+.pillar-info .pmeta{font-size:12px;color:var(--text-soft);font-family:var(--font-mono)}
+.pillar-bar-mini{height:5px;border-radius:4px;background:var(--border);margin-top:6px;overflow:hidden}
+.pillar-bar-mini i{display:block;height:100%;border-radius:4px;transition:width .3s ease}
+.pillar-check{width:26px;height:26px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;color:#fff;transition:all .2s}
+.pillar-row.done .pillar-check{background:var(--verde-menta);border-color:var(--verde-menta)}
+.chev{font-size:11px;color:var(--text-soft);transition:transform .2s;flex-shrink:0}
+.pillar-row.expanded .chev{transform:rotate(180deg)}
+.pillar-body{max-height:0;overflow:hidden;transition:max-height .25s ease}
+.pillar-row.expanded .pillar-body{max-height:340px}
+.pillar-body-in{padding:4px 16px 18px;border-top:1px solid var(--border)}
+
+.cups-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.cup{width:34px;height:40px;border-radius:8px 8px 4px 4px;border:2px solid var(--p-agua);background:var(--p-agua-bg);display:flex;align-items:center;justify-content:center;font-size:15px;transition:all .15s}
+.cup.filled{background:var(--p-agua);color:#fff}
+.stepper{display:flex;align-items:center;justify-content:center;gap:18px;margin:16px 0}
+.stepper-btn{width:46px;height:46px;border-radius:50%;background:var(--bg);border:2px solid var(--border);font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.stepper-val{font-family:var(--font-mono);font-size:22px;font-weight:700;min-width:78px;text-align:center}
+.meal-row{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+.meal-chip{display:flex;align-items:center;gap:10px;padding:11px 14px;border:2px solid var(--border);border-radius:10px;font-size:13px;font-weight:600;text-align:left}
+.meal-chip.on{border-color:var(--p-alimentacao);background:var(--p-alimentacao-bg)}
+.meal-chip .box{width:18px;height:18px;border-radius:5px;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff}
+.meal-chip.on .box{background:var(--p-alimentacao);border-color:var(--p-alimentacao)}
+.timer-btn{width:100%;padding:13px;border-radius:10px;background:var(--p-mindfulness-bg);color:var(--p-mindfulness);font-weight:700;font-size:14px;margin-top:6px}
+.timer-display{text-align:center;font-family:var(--font-mono);font-size:30px;font-weight:700;margin:10px 0;color:var(--p-mindfulness)}
+.tip-text{font-size:12px;color:var(--text-soft);line-height:1.5;margin-top:4px}
+
+/* ===== AFFIRMATION ===== */
+.affirmation{
+  margin:6px 20px 24px;padding:18px;border-radius:var(--radius);
+  background:linear-gradient(135deg,var(--p-mindfulness-bg),var(--creme));border-left:4px solid var(--p-mindfulness);
+}
+.affirmation .lbl{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--p-mindfulness);margin-bottom:8px}
+.affirmation p{font-family:var(--font-display);font-weight:600;font-size:16px;line-height:1.45;color:var(--text)}
+
+/* ===== SECTION HEADERS ===== */
+.section-head{padding:22px 20px 4px}
+.section-head h2{font-size:20px}
+.section-head p{font-size:13px;color:var(--text-soft);margin-top:2px}
+
+/* ===== RECIPES ===== */
+.chip-row{display:flex;gap:8px;overflow-x:auto;padding:14px 20px 6px;scrollbar-width:none}
+.chip-row::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;padding:8px 16px;border-radius:20px;border:2px solid var(--border);font-size:12px;font-weight:700;background:var(--surface);color:var(--text-soft)}
+.chip.active{background:var(--verde-eucalipto);border-color:var(--verde-eucalipto);color:#fff}
+.search-box{margin:10px 20px}
+.search-box input{width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--border);background:var(--surface);font-size:14px}
+.recipe-grid{display:flex;flex-direction:column;gap:14px;padding:14px 20px 20px}
+.recipe-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);text-align:left;width:100%;position:relative}
+.recipe-thumb{height:110px;display:flex;align-items:center;justify-content:center;font-size:42px}
+.recipe-body{padding:14px 16px}
+.recipe-body h3{font-size:15px;margin-bottom:6px}
+.recipe-meta{display:flex;gap:12px;font-size:12px;color:var(--text-soft);font-family:var(--font-mono);margin-bottom:8px}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:10px;font-weight:700;padding:4px 9px;border-radius:10px;background:var(--verde-bg2);color:var(--verde-eucalipto)}
+.fav-btn{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:var(--shadow)}
+
+/* ===== MODAL / SHEET ===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(20,30,25,.5);z-index:80;display:flex;align-items:flex-end;justify-content:center;backdrop-filter:blur(2px)}
+.modal-overlay.hidden{display:none}
+.modal-sheet{
+  background:var(--surface);width:100%;max-width:480px;border-radius:24px 24px 0 0;max-height:88vh;overflow-y:auto;
+  animation:sheetup .25s ease; padding-bottom:30px;
+}
+@keyframes sheetup{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+.sheet-handle{width:40px;height:4px;background:var(--border);border-radius:4px;margin:10px auto}
+.sheet-head{display:flex;justify-content:space-between;align-items:flex-start;padding:6px 20px 14px}
+.sheet-head h2{font-size:19px;flex:1;padding-right:10px}
+.sheet-body{padding:0 20px}
+.ing-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px}
+.ing-row .box{width:18px;height:18px;border-radius:5px;border:2px solid var(--border);flex-shrink:0}
+.ing-row.checked .box{background:var(--verde-menta);border-color:var(--verde-menta)}
+.ing-row.checked span{text-decoration:line-through;color:var(--text-soft)}
+.nutri-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.nutri-item{text-align:center;background:var(--bg);border-radius:10px;padding:10px 4px}
+.nutri-item b{display:block;font-family:var(--font-mono);font-size:15px}
+.nutri-item span{font-size:10px;color:var(--text-soft)}
+.instructions-text{font-size:13.5px;line-height:1.7;color:var(--text);white-space:pre-line}
+
+/* ===== PROGRESS ===== */
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 20px}
+.stat-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 8px;text-align:center;box-shadow:var(--shadow)}
+.stat-box b{display:block;font-family:var(--font-display);font-size:22px}
+.stat-box span{font-size:10px;color:var(--text-soft);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.05em}
+.chart-card{margin:8px 20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.chart-card h3{font-size:14px;margin-bottom:12px}
+canvas{max-width:100%}
+.bar-list{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.bar-list-row{display:flex;align-items:center;gap:10px}
+.bar-list-row .pico{font-size:17px;width:24px;text-align:center}
+.bar-list-row .bartrack{flex:1;height:9px;background:var(--bg);border-radius:6px;overflow:hidden}
+.bar-list-row .bartrack i{display:block;height:100%;border-radius:6px}
+.bar-list-row .barval{font-family:var(--font-mono);font-size:12px;font-weight:700;width:36px;text-align:right}
+.sabot-add{margin:14px 20px 4px}
+.sabot-item{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+.sabot-item .l{font-size:13px;font-weight:600}
+.sabot-item .d{font-size:11px;color:var(--text-soft);font-family:var(--font-mono)}
+.sev-pill{font-family:var(--font-mono);font-size:11px;font-weight:700;padding:4px 9px;border-radius:10px;background:var(--rosa);color:#fff}
+
+/* ===== PROFILE ===== */
+.profile-card{margin:18px 20px;background:linear-gradient(135deg,var(--verde-eucalipto),var(--verde-menta));border-radius:var(--radius);padding:22px;color:#fff}
+.profile-avatar{width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;margin-bottom:12px}
+.profile-card h3{color:#fff;font-size:18px}
+.profile-card p{font-size:12px;opacity:.85;margin-top:2px}
+.profile-cycle-row{display:flex;justify-content:space-between;margin-top:16px;font-size:12px}
+.profile-cycle-row b{display:block;font-family:var(--font-mono);font-size:16px}
+.settings-block{margin:18px 20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.settings-block h4{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-soft);padding:14px 16px 6px;font-family:var(--font-mono)}
+.settings-row{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-top:1px solid var(--border)}
+.settings-row .l{font-size:14px;font-weight:600}
+.settings-row .l small{display:block;font-weight:400;font-size:11px;color:var(--text-soft)}
+.toggle{width:46px;height:26px;border-radius:20px;background:var(--border);position:relative;transition:background .2s;flex-shrink:0}
+.toggle.on{background:var(--verde-menta)}
+.toggle i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.toggle.on i{left:23px}
+.settings-row input[type=time]{border:1px solid var(--border);border-radius:8px;padding:6px 8px;font-size:13px;background:var(--bg)}
+.danger-zone{margin:18px 20px;display:flex;flex-direction:column;gap:8px}
+.about-text{text-align:center;padding:10px 20px 30px;color:var(--text-soft);font-size:11px;font-family:var(--font-mono)}
+
+/* ===== BOTTOM NAV ===== */
+.bottom-nav{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:60;
+  background:var(--surface);border-top:1px solid var(--border);display:flex;justify-content:space-around;
+  padding:9px 6px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px rgba(0,0,0,.06);
+}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 14px;border-radius:12px;color:var(--text-soft);transition:color .15s}
+.nav-item .ic{font-size:20px}
+.nav-item .lb{font-size:10px;font-weight:700}
+.nav-item.active{color:var(--verde-menta)}
+
+/* ===== TOAST ===== */
+#toast{
+  position:fixed;bottom:96px;left:50%;transform:translateX(-50%) translateY(20px);max-width:420px;width:88%;
+  background:var(--cinza-escuro);color:#fff;padding:13px 18px;border-radius:12px;font-size:13px;font-weight:600;
+  text-align:center;z-index:200;opacity:0;pointer-events:none;transition:all .25s ease;box-shadow:var(--shadow-lg);
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ===== INSTALL BANNER ===== */
+.install-banner{
+  margin:0 20px 16px;background:var(--surface);border:2px dashed var(--verde-menta);border-radius:var(--radius);
+  padding:14px 16px;display:flex;align-items:center;gap:12px;
+}
+.install-banner .ic{font-size:26px}
+.install-banner strong{font-size:13px;display:block}
+.install-banner span{font-size:11px;color:var(--text-soft)}
+
+#confetti-canvas{position:fixed;inset:0;z-index:300;pointer-events:none}
+
+@media (max-width:340px){
+  .wheel-svg-box{width:200px;height:200px}
+  .cup{width:30px;height:36px}
+}
+</style>
+</head>
+<body>
+
+<div id="app-outer">
+<div id="app">
+
+  <div id="loading-screen">
+    <div class="loading-leaf">🌿</div>
+    <div class="loading-text">Carregando seu reset…</div>
+  </div>
+
+  <!-- ============ LANDING ============ -->
+  <section id="view-landing" class="view hidden">
+    <div class="landing-hero">
+      <div class="brand-mark">🌿</div>
+      <h1 class="landing-title">Reset Metabólico</h1>
+      <p class="landing-sub">Transforme 5 hábitos em 14 dias. Sem contar calorias, sem fórmulas mágicas — só consistência.</p>
+    </div>
+    <div class="feature-list screen-pad">
+      <div class="feature-row">
+        <div class="ico-bg" style="background:var(--p-agua-bg)">💧</div>
+        <div><strong>5 Pilares Diários</strong><span>Água, sono, movimento, alimentação e mindfulness</span></div>
+      </div>
+      <div class="feature-row">
+        <div class="ico-bg" style="background:var(--verde-bg2)">📱</div>
+        <div><strong>100% Offline</strong><span>Seus dados ficam salvos só no seu aparelho</span></div>
+      </div>
+      <div class="feature-row">
+        <div class="ico-bg" style="background:var(--p-alimentacao-bg)">🍽️</div>
+        <div><strong>Receitas Práticas</strong><span>Cardápio guiado para as 2 semanas</span></div>
+      </div>
+      <div class="feature-row">
+        <div class="ico-bg" style="background:var(--p-mindfulness-bg)">📈</div>
+        <div><strong>Progresso Visual</strong><span>Veja sua evolução dia após dia</span></div>
+      </div>
+    </div>
+    <div class="landing-cta">
+      <button class="btn btn-primary" data-action="go-onboarding">🚀 Começar Agora</button>
+      <button class="btn btn-ghost" data-action="show-restore" style="width:100%">Já tenho um backup para restaurar</button>
+    </div>
+    <p class="landing-foot">RESET METABÓLICO 14D · v1.0 · SEUS DADOS FICAM NESTE DISPOSITIVO</p>
+  </section>
+
+  <!-- ============ ONBOARDING ============ -->
+  <section id="view-onboarding" class="view hidden">
+    <div class="ob-header">
+      <div class="ob-progress">
+        <span id="ob-bar-1"></span><span id="ob-bar-2"></span><span id="ob-bar-3"></span><span id="ob-bar-4"></span>
+      </div>
+    </div>
+    <div id="ob-content"></div>
+  </section>
+
+  <!-- ============ DAY (DASHBOARD) ============ -->
+  <section id="view-day" class="view hidden">
+    <div class="topbar">
+      <div>
+        <div class="greet-label" id="day-greet-label">SEMANA 1 · PREPARAÇÃO</div>
+        <h1 id="day-title">Olá! 👋</h1>
+      </div>
+      <div class="streak-badge" id="streak-badge">🔥 0</div>
+    </div>
+    <div class="day-strip" id="day-strip"></div>
+    <div id="day-content"></div>
+  </section>
+
+  <!-- ============ RECIPES ============ -->
+  <section id="view-recipes" class="view hidden">
+    <div class="section-head">
+      <h2>🍽️ Receitas</h2>
+      <p>Cardápio prático para os 14 dias</p>
+    </div>
+    <div class="search-box"><input type="text" id="recipe-search" placeholder="Buscar receita ou ingrediente..."></div>
+    <div class="chip-row" id="chip-week"></div>
+    <div class="chip-row" id="chip-meal"></div>
+    <div class="recipe-grid" id="recipe-grid"></div>
+  </section>
+
+  <!-- ============ PROGRESS ============ -->
+  <section id="view-progress" class="view hidden">
+    <div class="section-head">
+      <h2>📈 Seu Progresso</h2>
+      <p id="progress-sub">Acompanhe sua evolução</p>
+    </div>
+    <div class="stat-grid" id="progress-stats"></div>
+    <div class="chart-card">
+      <h3>Conclusão diária (%)</h3>
+      <canvas id="bar-chart" height="140"></canvas>
+    </div>
+    <div class="chart-card">
+      <h3>Média por pilar no ciclo</h3>
+      <div class="bar-list" id="pillar-avg-list"></div>
+    </div>
+    <div class="section-head" style="padding-top:8px">
+      <h2 style="font-size:17px">⚠️ Sabotadores Registrados</h2>
+    </div>
+    <div class="sabot-add">
+      <button class="btn btn-outline" data-action="open-saboteur">+ Registrar Sabotador</button>
+    </div>
+    <div id="sabot-list" class="screen-pad"></div>
+    <div class="screen-pad" style="margin-top:14px">
+      <button class="btn btn-ghost" data-action="export-data" style="border:1px solid var(--border);border-radius:10px">⬇️ Exportar meus dados (.json)</button>
+    </div>
+  </section>
+
+  <!-- ============ PROFILE ============ -->
+  <section id="view-profile" class="view hidden">
+    <div class="section-head"><h2>👤 Perfil</h2></div>
+    <div id="profile-card-wrap"></div>
+    <div id="install-banner-wrap"></div>
+    <div class="settings-block">
+      <h4>Notificações</h4>
+      <div class="settings-row">
+        <div class="l">Lembretes ativados<small>Funciona enquanto o app estiver aberto</small></div>
+        <div class="toggle" id="toggle-notif" data-action="toggle-notif"><i></i></div>
+      </div>
+      <div class="settings-row"><div class="l">💧 Água</div><input type="time" id="rem-agua"></div>
+      <div class="settings-row"><div class="l">😴 Sono</div><input type="time" id="rem-sono"></div>
+      <div class="settings-row"><div class="l">🚶 Movimento</div><input type="time" id="rem-movimento"></div>
+      <div class="settings-row"><div class="l">🍽️ Alimentação</div><input type="time" id="rem-alimentacao"></div>
+      <div class="settings-row"><div class="l">🧘 Mindfulness</div><input type="time" id="rem-mindfulness"></div>
+      <div class="settings-row"><button class="btn btn-sm btn-primary" data-action="save-reminders">Salvar horários</button></div>
+    </div>
+    <div class="settings-block">
+      <h4>Aparência</h4>
+      <div class="settings-row">
+        <div class="l">Modo escuro</div>
+        <div class="toggle" id="toggle-dark" data-action="toggle-dark"><i></i></div>
+      </div>
+    </div>
+    <div class="settings-block">
+      <h4>Dados</h4>
+      <div class="settings-row"><button class="btn btn-sm btn-outline" data-action="export-data">⬇️ Exportar backup</button></div>
+      <div class="settings-row">
+        <label class="btn btn-sm btn-outline" style="display:inline-flex">📤 Importar backup
+          <input type="file" id="import-file" accept=".json" class="visually-hidden">
+        </label>
+      </div>
+      <div class="settings-row"><button class="btn btn-sm btn-outline" data-action="new-cycle">🔄 Iniciar novo ciclo</button></div>
+    </div>
+    <div class="danger-zone">
+      <button class="btn btn-danger" data-action="reset-data">🗑️ Apagar todos os meus dados</button>
+    </div>
+    <p class="about-text">RESET METABÓLICO 14D · VERSÃO 1.0<br>Feito para funcionar 100% offline 🌿</p>
+  </section>
+
+  <nav class="bottom-nav hidden" id="bottom-nav">
+    <button class="nav-item" data-action="tab" data-tab="day"><span class="ic">🏠</span><span class="lb">Hoje</span></button>
+    <button class="nav-item" data-action="tab" data-tab="recipes"><span class="ic">🍽️</span><span class="lb">Receitas</span></button>
+    <button class="nav-item" data-action="tab" data-tab="progress"><span class="ic">📈</span><span class="lb">Progresso</span></button>
+    <button class="nav-item" data-action="tab" data-tab="profile"><span class="ic">👤</span><span class="lb">Perfil</span></button>
+  </nav>
+
+</div>
+</div>
+
+<!-- ============ MODALS ============ -->
+<div class="modal-overlay hidden" id="recipe-modal">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <h2 id="rm-title"></h2>
+      <button class="btn-icon" data-action="modal-close">✕</button>
+    </div>
+    <div class="sheet-body" id="rm-body"></div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="saboteur-modal">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head"><h2>Registrar Sabotador</h2><button class="btn-icon" data-action="modal-close">✕</button></div>
+    <div class="sheet-body">
+      <div class="field"><label>Qual sabotador apareceu?</label>
+        <select id="sb-type">
+          <option value="acucar_excessivo">🍬 Açúcar Excessivo</option>
+          <option value="sono_insuficiente">😴 Sono Insuficiente</option>
+          <option value="desidratacao">💧 Desidratação</option>
+          <option value="falta_planejamento">📋 Falta de Planejamento</option>
+          <option value="estresse">😰 Estresse</option>
+        </select>
+      </div>
+      <div class="field"><label>Intensidade: <span id="sb-sev-val">5</span>/10</label>
+        <input type="range" id="sb-severity" min="1" max="10" value="5" style="width:100%">
+      </div>
+      <div class="field"><label>O que disparou isso?</label><textarea id="sb-trigger" rows="2" placeholder="Ex: dia estressante no trabalho..."></textarea></div>
+      <div class="field"><label>Como você respondeu?</label><textarea id="sb-response" rows="2" placeholder="Ex: comi um doce, mas voltei ao plano..."></textarea></div>
+      <button class="btn btn-primary" data-action="save-saboteur">Salvar Registro</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="restore-modal">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head"><h2>Restaurar Backup</h2><button class="btn-icon" data-action="modal-close">✕</button></div>
+    <div class="sheet-body" style="padding-bottom:20px">
+      <p style="font-size:13px;color:var(--text-soft);margin-bottom:14px">Selecione o arquivo .json exportado anteriormente nas configurações do app.</p>
+      <label class="btn btn-primary" style="display:inline-flex">📤 Escolher Arquivo
+        <input type="file" id="restore-file" accept=".json" class="visually-hidden">
+      </label>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<canvas id="confetti-canvas" class="hidden"></canvas>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================================================
+   UTILITÁRIOS
+============================================================ */
+function uid(){return (crypto && crypto.randomUUID) ? crypto.randomUUID() : 'id-'+Date.now()+'-'+Math.random().toString(16).slice(2);}
+function todayStr(){return new Date().toISOString().slice(0,10);}
+function addDays(dateStr,n){const d=new Date(dateStr+'T00:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10);}
+function diffDays(a,b){const da=new Date(a+'T00:00:00'),db=new Date(b+'T00:00:00');return Math.round((da-db)/86400000);}
+function fmtDatePt(dateStr){
+  const d=new Date(dateStr+'T00:00:00');
+  return d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+}
+function byId(id){return document.getElementById(id);}
+function clamp(v,min,max){return Math.max(min,Math.min(max,v));}
+function showToast(msg){
+  const t=byId('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(showToast._tm); showToast._tm=setTimeout(()=>t.classList.remove('show'),2400);
+}
+
+/* ============================================================
+   ÍCONE / MANIFEST (PWA instalável de arquivo único)
+============================================================ */
+const ICON_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="%232D6A4F"/><path d="M50 20c17 7 27 21 27 35 0 15-12 27-27 27S23 70 23 55c0-14 10-28 27-35z" fill="%2395D5B2"/><path d="M50 26v52" stroke="%232D6A4F" stroke-width="4" stroke-linecap="round"/></svg>';
+const ICON_DATA_URI = 'data:image/svg+xml,'+ICON_SVG;
+
+function injectManifest(){
+  byId('faviconLink').href = ICON_DATA_URI;
+  byId('appleTouchIcon').href = ICON_DATA_URI;
+  const manifest = {
+    name:'Reset Metabólico 14D', short_name:'Reset 14D',
+    description:'Coloque o reset metabólico em prática em 14 dias.',
+    start_url:'.', display:'standalone', background_color:'#FAFBFC', theme_color:'#2D6A4F',
+    orientation:'portrait-primary',
+    icons:[
+      {src:ICON_DATA_URI, sizes:'192x192', type:'image/svg+xml', purpose:'any'},
+      {src:ICON_DATA_URI, sizes:'512x512', type:'image/svg+xml', purpose:'any'}
+    ]
+  };
+  const blob = new Blob([JSON.stringify(manifest)], {type:'application/manifest+json'});
+  byId('manifestLink').href = URL.createObjectURL(blob);
+}
+
+function registerServiceWorker(){
+  if(!('serviceWorker' in navigator)) return;
+  const swCode = `
+    const CACHE='rm14d-v1';
+    self.addEventListener('install',e=>self.skipWaiting());
+    self.addEventListener('activate',e=>self.clients.claim());
+    self.addEventListener('fetch',e=>{
+      e.respondWith(
+        caches.match(e.request).then(cached=>{
+          const fetchPromise = fetch(e.request).then(res=>{
+            if(res && res.status===200){
+              caches.open(CACHE).then(c=>c.put(e.request,res.clone()));
+            }
+            return res;
+          }).catch(()=>cached);
+          return cached || fetchPromise;
+        })
+      );
+    });
+  `;
+  try{
+    const blob = new Blob([swCode], {type:'application/javascript'});
+    const url = URL.createObjectURL(blob);
+    navigator.serviceWorker.register(url).catch(()=>{ /* não suportado neste contexto (ex: file://) */ });
+  }catch(e){ /* silencioso */ }
+}
+
+let deferredInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', (e)=>{
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  renderInstallBanner();
+});
+
+/* ============================================================
+   INDEXEDDB — camada de persistência
+============================================================ */
+const DB_NAME='ResetMetabolicoDB', DB_VERSION=1;
+function openDB(){
+  return new Promise((resolve,reject)=>{
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = (e)=>{
+      const db = e.target.result;
+      if(!db.objectStoreNames.contains('users')) db.createObjectStore('users',{keyPath:'id'});
+      if(!db.objectStoreNames.contains('cycles')){
+        const s = db.createObjectStore('cycles',{keyPath:'id'}); s.createIndex('userId','userId');
+      }
+      if(!db.objectStoreNames.contains('days')){
+        const s = db.createObjectStore('days',{keyPath:'id'}); s.createIndex('cycleId','cycleId');
+      }
+      if(!db.objectStoreNames.contains('saboteurs')){
+        const s = db.createObjectStore('saboteurs',{keyPath:'id'}); s.createIndex('cycleId','cycleId');
+      }
+    };
+    req.onsuccess = ()=>resolve(req.result);
+    req.onerror = ()=>reject(req.error);
+  });
+}
+function dbPut(store,obj){
+  return new Promise((resolve,reject)=>{
+    const tx=App.db.transaction([store],'readwrite'); const s=tx.objectStore(store);
+    const r=s.put(obj); r.onsuccess=()=>resolve(obj); r.onerror=()=>reject(r.error);
+  });
+}
+function dbGet(store,id){
+  return new Promise((resolve,reject)=>{
+    const tx=App.db.transaction([store],'readonly'); const s=tx.objectStore(store);
+    const r=s.get(id); r.onsuccess=()=>resolve(r.result); r.onerror=()=>reject(r.error);
+  });
+}
+function dbGetAll(store){
+  return new Promise((resolve,reject)=>{
+    const tx=App.db.transaction([store],'readonly'); const s=tx.objectStore(store);
+    const r=s.getAll(); r.onsuccess=()=>resolve(r.result); r.onerror=()=>reject(r.error);
+  });
+}
+function dbGetAllByIndex(store,indexName,value){
+  return new Promise((resolve,reject)=>{
+    const tx=App.db.transaction([store],'readonly'); const s=tx.objectStore(store).index(indexName);
+    const r=s.getAll(value); r.onsuccess=()=>resolve(r.result); r.onerror=()=>reject(r.error);
+  });
+}
+function dbDelete(store,id){
+  return new Promise((resolve,reject)=>{
+    const tx=App.db.transaction([store],'readwrite'); const s=tx.objectStore(store);
+    const r=s.delete(id); r.onsuccess=()=>resolve(); r.onerror=()=>reject(r.error);
+  });
+}
+function dbClearAll(){
+  return new Promise((resolve)=>{
+    const stores=['users','cycles','days','saboteurs']; let done=0;
+    stores.forEach(store=>{
+      const tx=App.db.transaction([store],'readwrite');
+      tx.objectStore(store).clear().onsuccess=()=>{ done++; if(done===stores.length) resolve(); };
+    });
+  });
+}
+
+/* ============================================================
+   CONTEÚDO SEMENTE (estático, embarcado no app)
+============================================================ */
+const PILLAR_META = {
+  agua:{label:'Água',icon:'💧',color:'var(--p-agua)',bg:'var(--p-agua-bg)',unit:'copos'},
+  sono:{label:'Sono',icon:'😴',color:'var(--p-sono)',bg:'var(--p-sono-bg)',unit:'horas'},
+  movimento:{label:'Movimento',icon:'🚶',color:'var(--p-movimento)',bg:'var(--p-movimento-bg)',unit:'min'},
+  alimentacao:{label:'Alimentação',icon:'🍽️',color:'var(--p-alimentacao)',bg:'var(--p-alimentacao-bg)',unit:'refeições'},
+  mindfulness:{label:'Mindfulness',icon:'🧘',color:'var(--p-mindfulness)',bg:'var(--p-mindfulness-bg)',unit:'min'}
+};
+const PILLAR_ORDER = ['agua','sono','movimento','alimentacao','mindfulness'];
+
+const SABOTEUR_META = {
+  acucar_excessivo:{label:'Açúcar Excessivo',icon:'🍬'},
+  sono_insuficiente:{label:'Sono Insuficiente',icon:'😴'},
+  desidratacao:{label:'Desidratação',icon:'💧'},
+  falta_planejamento:{label:'Falta de Planejamento',icon:'📋'},
+  estresse:{label:'Estresse',icon:'😰'}
+};
+
+const AFFIRMATIONS = [
+  "Eu não sou fraca. Meu corpo está aprendendo novos hábitos — e isso leva tempo.",
+  "Consistência bate perfeição, sempre. Um passo de cada vez.",
+  "A vontade de doce é real, mas minha decisão de cuidar de mim é mais forte.",
+  "Eu não preciso ser perfeita hoje. Eu só preciso continuar.",
+  "Cada copo de água é um voto de confiança no meu próprio corpo.",
+  "Descansar não é preguiça. É parte do processo de transformação.",
+  "Meu corpo não é um projeto a ser consertado, é um lar a ser cuidado.",
+  "Pequenas escolhas, repetidas todos os dias, mudam tudo.",
+  "Eu escuto meu corpo e respondo com gentileza, não com punição.",
+  "Hoje eu escolho progresso, não perfeição.",
+  "Não existe 'estragar tudo'. Existe só a próxima escolha.",
+  "Energia não vem de privação. Vem de cuidado constante.",
+  "Eu mereço me sentir bem no meu próprio corpo, hoje e sempre.",
+  "Movimentar meu corpo é um presente, não um castigo.",
+  "Cada dia de reset é um tijolo na construção de quem eu quero ser.",
+  "Eu sou capaz de coisas difíceis. Já provei isso antes.",
+  "Minha jornada não precisa parecer com a de mais ninguém.",
+  "O sabotador não define meu dia. Minha resposta a ele, sim.",
+  "Eu estou plantando hábitos que vou colher por anos.",
+  "Respirar fundo por 1 minuto também é cuidar de mim."
+];
+
+const RECIPES = [
+  {id:'r1',title:'Ovos Mexidos com Espinafre',week:0,meal:'breakfast',time:10,cal:280,tags:['rica em proteína','rápida'],emoji:'🍳',
+   ing:[['Ovos','3','un'],['Folhas de espinafre','1','xícara'],['Azeite','1','colher de chá'],['Sal e pimenta','a gosto','']],
+   instr:'Aqueça o azeite em fogo médio.\nRefogue o espinafre por 1 minuto até murchar.\nAdicione os ovos batidos e mexa lentamente até cozinhar por igual.\nTempere e sirva imediatamente.'},
+  {id:'r2',title:'Aveia com Frutas Vermelhas',week:0,meal:'breakfast',time:8,cal:310,tags:['fibras','sem açúcar'],emoji:'🥣',
+   ing:[['Aveia em flocos','1/2','xícara'],['Leite ou bebida vegetal','1','xícara'],['Frutas vermelhas','1/2','xícara'],['Canela','1','pitada']],
+   instr:'Misture a aveia com o leite em uma panela pequena.\nCozinhe em fogo baixo por 4-5 minutos, mexendo ocasionalmente.\nFinalize com as frutas vermelhas e canela por cima.'},
+  {id:'r3',title:'Omelete de Aveia com Queijo',week:1,meal:'breakfast',time:12,cal:295,tags:['proteína','sem glúten'],emoji:'🧀',
+   ing:[['Ovos','2','un'],['Aveia em flocos','2','colheres de sopa'],['Queijo cottage','2','colheres de sopa'],['Cebolinha','1','colher de sopa']],
+   instr:'Bata os ovos com a aveia até formar uma massa homogênea.\nDespeje em frigideira antiaderente aquecida.\nQuando firmar, adicione o queijo e a cebolinha, dobre ao meio e sirva.'},
+  {id:'r4',title:'Salada de Frango Grelhado',week:0,meal:'lunch',time:20,cal:380,tags:['proteína','low carb'],emoji:'🥗',
+   ing:[['Peito de frango','150','g'],['Folhas verdes','2','xícaras'],['Tomate cereja','6','un'],['Azeite e limão','1','colher de sopa']],
+   instr:'Tempere o frango com sal, pimenta e ervas a gosto.\nGrelhe em frigideira quente por 5-6 minutos de cada lado.\nFatie e sirva sobre as folhas com tomate, azeite e limão.'},
+  {id:'r5',title:'Bowl de Quinoa com Legumes',week:1,meal:'lunch',time:25,cal:410,tags:['vegetariana','fibras'],emoji:'🥙',
+   ing:[['Quinoa cozida','1','xícara'],['Abobrinha em cubos','1/2','un'],['Cenoura ralada','1/2','un'],['Grão-de-bico','1/2','xícara']],
+   instr:'Refogue a abobrinha em fogo médio por 4 minutos.\nMonte o bowl com a quinoa como base.\nAdicione a abobrinha, cenoura e grão-de-bico por cima.\nFinalize com azeite e ervas frescas.'},
+  {id:'r6',title:'Sopa Detox de Legumes',week:0,meal:'lunch',time:30,cal:220,tags:['leve','hidratante'],emoji:'🍲',
+   ing:[['Abóbora','1','xícara'],['Cenoura','1','un'],['Aipo','1','talo'],['Caldo de legumes','3','xícaras']],
+   instr:'Refogue os legumes picados por 3 minutos.\nAdicione o caldo e cozinhe por 20 minutos até ficarem macios.\nBata no liquidificador até obter um creme e sirva quente.'},
+  {id:'r7',title:'Salmão Assado com Brócolis',week:1,meal:'dinner',time:25,cal:390,tags:['ômega-3','anti-inflamatória'],emoji:'🐟',
+   ing:[['Filé de salmão','150','g'],['Brócolis','1','xícara'],['Azeite','1','colher de sopa'],['Alho','1','dente']],
+   instr:'Pré-aqueça o forno a 200°C.\nTempere o salmão com azeite, alho e limão.\nAsse junto com o brócolis por 15-18 minutos.\nSirva ainda quente.'},
+  {id:'r8',title:'Frango ao Curry Light com Legumes',week:1,meal:'dinner',time:22,cal:350,tags:['saborosa','proteína'],emoji:'🍛',
+   ing:[['Peito de frango em cubos','150','g'],['Leite de coco light','1/2','xícara'],['Curry em pó','1','colher de chá'],['Pimentão','1/2','un']],
+   instr:'Doure o frango em fogo médio por 5 minutos.\nAdicione o pimentão e refogue por mais 2 minutos.\nAcrescente o curry e o leite de coco, cozinhe por 8 minutos em fogo baixo.'},
+  {id:'r9',title:'Berinjela Recheada com Legumes',week:0,meal:'dinner',time:35,cal:240,tags:['vegetariana','leve'],emoji:'🍆',
+   ing:[['Berinjela','1','un grande'],['Tomate picado','1/2','xícara'],['Cebola','1/2','un'],['Azeite','1','colher de sopa']],
+   instr:'Corte a berinjela ao meio e retire um pouco da polpa.\nRefogue a polpa picada com tomate e cebola.\nRecheie a berinjela e leve ao forno a 200°C por 20 minutos.'},
+  {id:'r10',title:'Iogurte com Castanhas e Mel',week:0,meal:'snack',time:3,cal:180,tags:['rápida','proteína'],emoji:'🥛',
+   ing:[['Iogurte natural','1','pote'],['Castanhas picadas','1','colher de sopa'],['Mel','1','colher de chá']],
+   instr:'Misture o iogurte com o mel.\nFinalize com as castanhas picadas por cima.'},
+  {id:'r11',title:'Palitos de Cenoura com Homus',week:0,meal:'snack',time:5,cal:140,tags:['crocante','fibras'],emoji:'🥕',
+   ing:[['Cenoura','2','un'],['Homus','3','colheres de sopa']],
+   instr:'Corte a cenoura em palitos.\nSirva com o homus para mergulhar.'},
+  {id:'r12',title:'Mix de Castanhas e Frutas Secas',week:1,meal:'snack',time:2,cal:200,tags:['energia','prática'],emoji:'🥜',
+   ing:[['Castanhas variadas','1','punhado'],['Frutas secas sem açúcar','1','punhado']],
+   instr:'Misture tudo em um potinho e leve para onde for.\nIdeal para os momentos de fome entre refeições.'},
+  {id:'r13',title:'Água Saborizada com Frutas',week:0,meal:'snack',time:5,cal:15,tags:['hidratante','sem açúcar'],emoji:'🍋',
+   ing:[['Água','1','litro'],['Limão em rodelas','3','un'],['Folhas de hortelã','5','un']],
+   instr:'Adicione o limão e a hortelã na água.\nDeixe na geladeira por pelo menos 1 hora antes de beber.'},
+  {id:'r14',title:'Panqueca de Banana Fit',week:1,meal:'breakfast',time:15,cal:260,tags:['sem açúcar','prática'],emoji:'🥞',
+   ing:[['Banana madura','1','un'],['Ovos','2','un'],['Aveia em flocos','2','colheres de sopa'],['Canela','1','pitada']],
+   instr:'Amasse a banana e misture com os ovos e a aveia.\nFrite pequenas porções em frigideira antiaderente, 2 minutos de cada lado.'},
+  {id:'r15',title:'Wrap de Frango e Abacate',week:1,meal:'lunch',time:15,cal:360,tags:['prática','gorduras boas'],emoji:'🌯',
+   ing:[['Tortilha integral','1','un'],['Frango desfiado','100','g'],['Abacate','1/2','un'],['Folhas verdes','1','punhado']],
+   instr:'Amasse o abacate e espalhe na tortilha.\nAdicione o frango e as folhas.\nEnrole bem firme e corte ao meio.'},
+  {id:'r16',title:'Peixe Branco com Purê de Couve-flor',week:1,meal:'dinner',time:28,cal:310,tags:['low carb','leve'],emoji:'🐠',
+   ing:[['Filé de peixe branco','150','g'],['Couve-flor','2','xícaras'],['Azeite','1','colher de sopa'],['Alho','1','dente']],
+   instr:'Cozinhe a couve-flor no vapor até ficar macia e amasse com azeite até formar um purê.\nGrelhe o peixe temperado por 3-4 minutos de cada lado.\nSirva o peixe sobre o purê.'}
+];
+
+/* ============================================================
+   ESTADO GLOBAL DA APLICAÇÃO
+============================================================ */
+const App = {
+  db:null, user:null, cycle:null, days:[], saboteurs:[],
+  activeView:'loading', viewingDayNumber:1,
+  expandedPillar:null, recipeFilterWeek:'todas', recipeFilterMeal:'todas', recipeSearch:'',
+  activeTimer:null, timerSeconds:0, currentRecipeId:null,
+  reminderPoll:null, notifiedThisMinute:{}
+};
+
+/* ============================================================
+   GERAÇÃO DE CICLO / DIAS
+============================================================ */
+function targetsForWeek(week){
+  return week===2
+    ? {agua:8,sono:7,movimento:30,alimentacao:3,mindfulness:15}
+    : {agua:8,sono:7,movimento:20,alimentacao:3,mindfulness:10};
+}
+function buildDayPillars(week){
+  const t = targetsForWeek(week);
+  return {
+    agua:{current:0,target:t.agua},
+    sono:{current:0,target:t.sono},
+    movimento:{current:0,target:t.movimento},
+    alimentacao:{current:0,target:t.alimentacao,meals:[false,false,false]},
+    mindfulness:{current:0,target:t.mindfulness}
+  };
+}
+async function generateCycleDays(cycle){
+  const days=[];
+  for(let n=1;n<=cycle.dayCount;n++){
+    const week = n<=7?1:2;
+    const day = {
+      id:uid(), cycleId:cycle.id, dayNumber:n, date:addDays(cycle.startDate,n-1),
+      week, phase: week===1?'preparacao':'consolidacao',
+      pillars: buildDayPillars(week), completed:false, completedAt:null
+    };
+    await dbPut('days',day);
+    days.push(day);
+  }
+  return days;
+}
+
+/* ============================================================
+   CÁLCULOS DE PROGRESSO
+============================================================ */
+function pillarFraction(p){ return clamp(p.current/p.target,0,1); }
+function dayOverallPct(day){
+  const sum = PILLAR_ORDER.reduce((acc,k)=>acc+pillarFraction(day.pillars[k]),0);
+  return Math.round((sum/5)*100);
+}
+function dayIsComplete(day){
+  return PILLAR_ORDER.every(k=>day.pillars[k].current >= day.pillars[k].target);
+}
+function actualTodayIndex(){
+  if(!App.cycle) return 1;
+  const raw = diffDays(todayStr(), App.cycle.startDate)+1;
+  return clamp(raw,1,App.cycle.dayCount);
+}
+function isCycleOverByDate(){
+  if(!App.cycle) return false;
+  return diffDays(todayStr(), App.cycle.startDate)+1 > App.cycle.dayCount;
+}
+function getDay(n){ return App.days.find(d=>d.dayNumber===n); }
+function computeStreak(){
+  const todayIdx = actualTodayIndex();
+  let streak=0;
+  for(let n=todayIdx;n>=1;n--){
+    const d=getDay(n);
+    if(d && d.completed){streak++;} else break;
+  }
+  return streak;
+}
+
+/* ============================================================
+   RENDER: SHELL / NAV / ROTAS
+============================================================ */
+function setActiveView(view){
+  App.activeView = view;
+  ['landing','onboarding','day','recipes','progress','profile'].forEach(v=>{
+    byId('view-'+v).classList.toggle('hidden', v!==view);
+  });
+  const showNav = ['day','recipes','progress','profile'].includes(view);
+  byId('bottom-nav').classList.toggle('hidden', !showNav);
+  if(showNav){
+    document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active', b.dataset.tab===view));
+  }
+  if(view==='day') renderDay();
+  if(view==='recipes') renderRecipes();
+  if(view==='progress') renderProgress();
+  if(view==='profile') renderProfile();
+  window.scrollTo(0,0);
+}
+
+/* ============================================================
+   ONBOARDING
+============================================================ */
+const obState = {step:1, name:'', email:'', goal:'energia'};
+function renderOnboarding(){
+  for(let i=1;i<=4;i++) byId('ob-bar-'+i).classList.toggle('done', i<=obState.step);
+  const c = byId('ob-content');
+  if(obState.step===1){
+    c.innerHTML = `
+      <div class="screen-pad" style="padding-top:8px">
+        <div class="ob-step-label">PASSO 1 DE 4</div>
+        <h2 class="ob-title">Bem-vinda! 🌿</h2>
+        <p class="ob-desc">Reset Metabólico 14D — sua jornada começa aqui.</p>
+      </div>
+      <div class="ob-card">
+        <p style="font-size:14px;line-height:1.6;color:var(--text)">Um método prático para reconstruir 5 hábitos essenciais do seu metabolismo, em apenas 14 dias.</p>
+        <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px">
+          <p style="font-size:13px">✅ Sem contar calorias</p>
+          <p style="font-size:13px">✅ Baseado em hábitos, não em regras rígidas</p>
+          <p style="font-size:13px">✅ 100% prático, direto no seu dia a dia</p>
+        </div>
+      </div>
+      <div class="ob-footer"><div style="flex:1"></div><button class="btn btn-primary" data-action="ob-next" style="width:auto;padding:14px 28px">Próximo →</button></div>
+    `;
+  } else if(obState.step===2){
+    c.innerHTML = `
+      <div class="screen-pad" style="padding-top:8px">
+        <div class="ob-step-label">PASSO 2 DE 4</div>
+        <h2 class="ob-title">Vamos nos conhecer 👋</h2>
+        <p class="ob-desc">Só o essencial — tudo fica salvo no seu aparelho.</p>
+      </div>
+      <div class="ob-card">
+        <div class="field"><label>Seu nome</label><input type="text" id="ob-name" placeholder="Ex: Maria" value="${obState.name}"></div>
+        <div class="field" style="margin-bottom:0"><label>Seu e-mail (opcional)</label><input type="email" id="ob-email" placeholder="seu@email.com" value="${obState.email}"></div>
+      </div>
+      <div class="ob-footer">
+        <button class="btn btn-outline" data-action="ob-back" style="width:auto;padding:14px 22px">← Voltar</button>
+        <div style="flex:1"></div>
+        <button class="btn btn-primary" id="ob-next-2" data-action="ob-next" style="width:auto;padding:14px 28px">Próximo →</button>
+      </div>
+    `;
+  } else if(obState.step===3){
+    const opts = [
+      {v:'energia',e:'💪',t:'Ter mais energia',d:'Acordar disposta e manter o pique o dia todo'},
+      {v:'perda_peso',e:'📉',t:'Perder peso',d:'Emagrecer de forma sustentável'},
+      {v:'saude_geral',e:'❤️',t:'Melhorar a saúde geral',d:'Aumentar bem-estar e qualidade de vida'}
+    ];
+    c.innerHTML = `
+      <div class="screen-pad" style="padding-top:8px">
+        <div class="ob-step-label">PASSO 3 DE 4</div>
+        <h2 class="ob-title">Qual seu objetivo? 🎯</h2>
+        <p class="ob-desc">Vamos focar no que importa mais pra você.</p>
+      </div>
+      <div class="ob-card" style="padding-bottom:8px">
+        ${opts.map(o=>`
+          <button class="goal-option ${obState.goal===o.v?'selected':''}" data-action="ob-goal" data-goal="${o.v}" style="width:100%;text-align:left">
+            <span class="emoji">${o.e}</span>
+            <div><strong>${o.t}</strong><p>${o.d}</p></div>
+          </button>`).join('')}
+      </div>
+      <div class="ob-footer">
+        <button class="btn btn-outline" data-action="ob-back" style="width:auto;padding:14px 22px">← Voltar</button>
+        <div style="flex:1"></div>
+        <button class="btn btn-primary" data-action="ob-next" style="width:auto;padding:14px 28px">Próximo →</button>
+      </div>
+    `;
+  } else if(obState.step===4){
+    c.innerHTML = `
+      <div class="screen-pad" style="padding-top:8px">
+        <div class="ob-step-label">PASSO 4 DE 4</div>
+        <h2 class="ob-title">Quase lá! 🎉</h2>
+        <p class="ob-desc">Você poderá ajustar tudo depois, no seu perfil.</p>
+      </div>
+      <div class="ob-card">
+        <div class="reminder-row"><span>💧 Água</span><b>07:00 e 12:00</b></div>
+        <div class="reminder-row"><span>😴 Sono</span><b>22:00</b></div>
+        <div class="reminder-row"><span>🚶 Movimento</span><b>14:00</b></div>
+        <div class="reminder-row"><span>🍽️ Alimentação</span><b>12:00</b></div>
+        <div class="reminder-row"><span>🧘 Mindfulness</span><b>20:00</b></div>
+      </div>
+      <div class="ob-footer">
+        <button class="btn btn-outline" data-action="ob-back" style="width:auto;padding:14px 22px">← Voltar</button>
+        <div style="flex:1"></div>
+        <button class="btn btn-primary" data-action="ob-finish" style="width:auto;padding:14px 28px">🚀 Começar Desafio</button>
+      </div>
+    `;
+  }
+}
+function obNext(){
+  if(obState.step===2){
+    obState.name = byId('ob-name').value.trim();
+    obState.email = byId('ob-email').value.trim();
+    if(!obState.name){ showToast('Conta pra gente o seu nome 🙂'); return; }
+  }
+  if(obState.step<4){ obState.step++; renderOnboarding(); }
+}
+function obBack(){ if(obState.step>1){ obState.step--; renderOnboarding(); } }
+
+async function finishOnboarding(){
+  const user = {
+    id:uid(), name:obState.name||'Você', email:obState.email,
+    createdAt:Date.now(), currentCycleId:null,
+    preferences:{
+      notifications:true, darkMode:false,
+      reminderTimes:{agua:'07:00',sono:'22:00',movimento:'14:00',alimentacao:'12:00',mindfulness:'20:00'},
+      goal:obState.goal
+    }
+  };
+  const cycle = {id:uid(), userId:user.id, startDate:todayStr(), dayCount:14, status:'active', cycleNumber:1, createdAt:Date.now()};
+  await dbPut('users',user);
+  await dbPut('cycles',cycle);
+  const days = await generateCycleDays(cycle);
+  user.currentCycleId = cycle.id;
+  await dbPut('users',user);
+
+  App.user=user; App.cycle=cycle; App.days=days; App.saboteurs=[];
+  App.viewingDayNumber = actualTodayIndex();
+  localStorage.setItem('rm_userId', user.id);
+  setActiveView('day');
+  showToast('Bem-vinda, '+user.name+'! Seu reset começou 🌿');
+}
+
+/* ============================================================
+   DASHBOARD DO DIA
+============================================================ */
+function renderDayStrip(){
+  const todayIdx = actualTodayIndex();
+  let html='';
+  for(let n=1;n<=App.cycle.dayCount;n++){
+    const d=getDay(n);
+    const classes=['day-dot'];
+    if(n===todayIdx) classes.push('is-today');
+    if(n===App.viewingDayNumber && n!==todayIdx) classes.push('is-viewing');
+    if(d && d.completed) classes.push('is-done');
+    if(n>todayIdx) classes.push('is-locked');
+    html += `<button class="${classes.join(' ')}" data-action="switch-day" data-day="${n}">
+      <span class="dn">${d&&d.completed?'✓':n}</span><span class="label">D${n}</span>
+    </button>`;
+  }
+  byId('day-strip').innerHTML = html;
+}
+
+function polarToXY(cx,cy,r,angleDeg){
+  const a=(angleDeg-90)*Math.PI/180;
+  return {x:cx+r*Math.cos(a), y:cy+r*Math.sin(a)};
+}
+function arcPath(cx,cy,r,startA,endA){
+  if(endA-startA>=359.9) endA = startA+359.9;
+  const s=polarToXY(cx,cy,r,endA), e=polarToXY(cx,cy,r,startA);
+  const large = endA-startA<=180?0:1;
+  return `M ${s.x} ${s.y} A ${r} ${r} 0 ${large} 0 ${e.x} ${e.y}`;
+}
+function buildWheelSVG(day){
+  const cx=115, cy=115, r=92, gap=9, sweep=72-gap;
+  let arcs='';
+  PILLAR_ORDER.forEach((key,i)=>{
+    const meta=PILLAR_META[key];
+    const start = i*72 + gap/2;
+    const end = start+sweep;
+    const frac = day ? pillarFraction(day.pillars[key]) : 0;
+    const fEnd = start + sweep*Math.max(frac, day&&day.pillars[key].current>0?0.04:0);
+    const colorVar = meta.color.replace('var(','').replace(')','');
+    arcs += `<path d="${arcPath(cx,cy,r,start,end)}" stroke="${getCSS(colorVar)}" stroke-opacity="0.18" stroke-width="15" fill="none" stroke-linecap="round"/>`;
+    if(frac>0){
+      arcs += `<path d="${arcPath(cx,cy,r,start,fEnd)}" stroke="${getCSS(colorVar)}" stroke-width="15" fill="none" stroke-linecap="round"/>`;
+    }
+  });
+  return `<svg viewBox="0 0 230 230" width="230" height="230">${arcs}</svg>`;
+}
+let _cssCache={};
+function getCSS(varName){
+  if(_cssCache[varName]) return _cssCache[varName];
+  const v=getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+  _cssCache[varName]=v||'#52B788';
+  return _cssCache[varName];
+}
+
+function renderDay(){
+  if(!App.user || !App.cycle){ return; }
+  if(isCycleOverByDate() && App.cycle.status==='active'){
+    App.cycle.status='completed';
+    dbPut('cycles',App.cycle);
+  }
+  const todayIdx = actualTodayIndex();
+  if(!App.viewingDayNumber) App.viewingDayNumber = todayIdx;
+  byId('day-title').textContent = 'Olá, '+App.user.name.split(' ')[0]+'! 👋';
+  const viewDay = getDay(App.viewingDayNumber);
+  byId('day-greet-label').textContent = viewDay
+    ? `SEMANA ${viewDay.week} · ${viewDay.phase==='preparacao'?'PREPARAÇÃO':'CONSOLIDAÇÃO'} · DIA ${viewDay.dayNumber}/${App.cycle.dayCount}`
+    : '';
+  byId('streak-badge').textContent = '🔥 '+computeStreak();
+
+  renderDayStrip();
+
+  const content = byId('day-content');
+  if(App.cycle.status==='completed'){
+    content.innerHTML = renderCycleDoneBanner() + (viewDay? renderWheelBlock(viewDay)+renderPillarList(viewDay)+renderAffirmation(viewDay):'');
+  } else if(viewDay){
+    content.innerHTML = renderWheelBlock(viewDay) + renderPillarList(viewDay) + renderAffirmation(viewDay);
+  } else {
+    content.innerHTML = '';
+  }
+  bindTimerDisplayIfNeeded();
+}
+
+function renderCycleDoneBanner(){
+  return `<div class="cycle-done-banner">
+    <h3>🎉 Ciclo Concluído!</h3>
+    <p>Você chegou ao fim dos 14 dias. Hora de revisar seu progresso ou começar um novo ciclo.</p>
+    <button class="btn" style="background:#fff;color:var(--verde-eucalipto);width:auto;padding:10px 20px" data-action="new-cycle">Iniciar Novo Ciclo</button>
+  </div>`;
+}
+
+function renderWheelBlock(day){
+  const pct = dayOverallPct(day);
+  const isViewingToday = day.dayNumber===actualTodayIndex();
+  return `
+  <div class="wheel-wrap">
+    <div class="wheel-watermark">${day.dayNumber}</div>
+    <div class="wheel-svg-box">
+      ${buildWheelSVG(day)}
+      <div class="wheel-center">
+        <div class="wheel-pct">${pct}<span>%</span></div>
+        <div class="wheel-sub">${PILLAR_ORDER.filter(k=>day.pillars[k].current>=day.pillars[k].target).length}/5 PILARES</div>
+      </div>
+    </div>
+    <div class="wheel-phase">${day.phase==='preparacao'?'🌱 Semana de Preparação':'🌿 Semana de Consolidação'}</div>
+    ${!isViewingToday?'<div class="wheel-locked-note">Visualizando dia '+day.dayNumber+' — você ainda pode editar este dia.</div>':''}
+  </div>`;
+}
+
+function renderPillarList(day){
+  let html = '<div class="pillar-list">';
+  PILLAR_ORDER.forEach(key=>{
+    const meta=PILLAR_META[key]; const p=day.pillars[key];
+    const done = p.current>=p.target;
+    const pctW = Math.round(pillarFraction(p)*100);
+    const isExp = App.expandedPillar===key;
+    html += `<div class="pillar-row ${done?'done':''} ${isExp?'expanded':''}" data-pillar="${key}">
+      <button class="pillar-head" data-action="open-pillar" data-pillar="${key}">
+        <div class="pillar-ico" style="background:${meta.bg};color:${meta.color}">${meta.icon}</div>
+        <div class="pillar-info">
+          <div class="pname">${meta.label}</div>
+          <div class="pmeta">${formatPillarVal(key,p)} / ${p.target} ${meta.unit}</div>
+          <div class="pillar-bar-mini"><i style="width:${pctW}%;background:${meta.color}"></i></div>
+        </div>
+        <div class="pillar-check">${done?'✓':''}</div>
+        <div class="chev">▾</div>
+      </button>
+      <div class="pillar-body"><div class="pillar-body-in">${renderPillarControl(key,p,day)}</div></div>
+    </div>`;
+  });
+  html += '</div>';
+  return html;
+}
+function formatPillarVal(key,p){
+  if(key==='sono') return p.current;
+  return p.current;
+}
+
+function renderPillarControl(key,p,day){
+  const editable = day.dayNumber<=actualTodayIndex();
+  if(!editable){
+    return '<p class="tip-text">Este dia já passou e não pode ser editado.</p>';
+  }
+  if(key==='agua'){
+    let cups='';
+    for(let i=0;i<p.target;i++){
+      cups += `<button class="cup ${i<p.current?'filled':''}" data-action="cup" data-index="${i}">💧</button>`;
+    }
+    return `<div class="cups-row">${cups}</div><p class="tip-text">Toque em um copo para marcar até ali. Meta: ${p.target} copos de água hoje.</p>`;
+  }
+  if(key==='sono'){
+    return `<div class="stepper">
+      <button class="stepper-btn" data-action="sono-dec">−</button>
+      <div class="stepper-val">${p.current}h</div>
+      <button class="stepper-btn" data-action="sono-inc">+</button>
+    </div><p class="tip-text">Registre quantas horas você dormiu na noite passada. Meta: ${p.target}h.</p>`;
+  }
+  if(key==='movimento'){
+    return `<div class="stepper">
+      <button class="stepper-btn" data-action="movimento-dec">−</button>
+      <div class="stepper-val">${p.current}min</div>
+      <button class="stepper-btn" data-action="movimento-inc">+</button>
+    </div><p class="tip-text">Caminhada, alongamento ou treino — tudo conta. Meta: ${p.target} minutos.</p>`;
+  }
+  if(key==='alimentacao'){
+    const labels=['Café da manhã','Almoço','Jantar'];
+    let rows='';
+    labels.forEach((l,i)=>{
+      const on=p.meals[i];
+      rows+=`<button class="meal-chip ${on?'on':''}" data-action="meal-toggle" data-index="${i}"><span class="box">${on?'✓':''}</span>${l}</button>`;
+    });
+    return `<div class="meal-row">${rows}</div><p class="tip-text">Marque as refeições feitas com atenção, sem pressa.</p>`;
+  }
+  if(key==='mindfulness'){
+    const timerRunning = App.activeTimer==='mindfulness';
+    return `
+      <div class="stepper">
+        <button class="stepper-btn" data-action="mind-dec">−</button>
+        <div class="stepper-val">${p.current}min</div>
+        <button class="stepper-btn" data-action="mind-inc">+</button>
+      </div>
+      ${timerRunning
+        ? `<div class="timer-display" id="mind-timer-display">${formatTimer(App.timerSeconds)}</div><button class="timer-btn" data-action="mind-stop-timer">⏹️ Parar Timer</button>`
+        : `<button class="timer-btn" data-action="mind-start-timer">🧘 Iniciar Timer de ${p.target} min</button>`}
+      <p class="tip-text">Respiração consciente, meditação guiada ou apenas silêncio. Meta: ${p.target} minutos.</p>`;
+  }
+  return '';
+}
+
+function renderAffirmation(day){
+  const text = AFFIRMATIONS[(day.dayNumber-1)%AFFIRMATIONS.length];
+  return `<div class="affirmation"><div class="lbl">Afirmação do Dia</div><p>"${text}"</p></div>`;
+}
+
+function formatTimer(sec){
+  const m=Math.floor(sec/60), s=sec%60;
+  return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+function bindTimerDisplayIfNeeded(){ /* placeholder hook, timer tick updates DOM directly */ }
+
+/* ----- ações dos pilares ----- */
+async function updatePillar(key,mutator){
+  const day = getDay(App.viewingDayNumber);
+  if(!day) return;
+  if(day.dayNumber>actualTodayIndex()) return;
+  const wasComplete = dayIsComplete(day);
+  mutator(day.pillars[key]);
+  const nowComplete = dayIsComplete(day);
+  day.completed = nowComplete;
+  if(nowComplete) day.completedAt = Date.now();
+  await dbPut('days',day);
+  if(nowComplete && !wasComplete){ celebrate(); showToast('Dia completo! Você arrasou hoje 🎉'); }
+  renderDay();
+}
+function toggleCup(i){
+  updatePillar('agua',(p)=>{ p.current = (p.current===i+1) ? i : i+1; p.current=clamp(p.current,0,p.target); });
+}
+function stepperChange(key,delta){
+  const step = key==='sono'?0.5: key==='movimento'?5: key==='mindfulness'?5:1;
+  updatePillar(key,(p)=>{ p.current = clamp(round1(p.current+delta*step),0, p.target+ (key==='movimento'?60:key==='mindfulness'?20:p.target)); });
+}
+function round1(n){ return Math.round(n*10)/10; }
+function toggleMeal(i){
+  updatePillar('alimentacao',(p)=>{ p.meals[i]=!p.meals[i]; p.current=p.meals.filter(Boolean).length; });
+}
+
+function startMindfulnessTimer(targetMin){
+  App.activeTimer='mindfulness';
+  App.timerSeconds = targetMin*60;
+  renderDay();
+  clearInterval(App._timerInterval);
+  App._timerInterval = setInterval(()=>{
+    App.timerSeconds--;
+    const el = byId('mind-timer-display');
+    if(el) el.textContent = formatTimer(App.timerSeconds);
+    if(App.timerSeconds<=0){
+      clearInterval(App._timerInterval);
+      App.activeTimer=null;
+      updatePillar('mindfulness',(p)=>{ p.current = p.target; });
+      if(App.user.preferences.notifications && Notification.permission==='granted'){
+        try{ new Notification('Mindfulness completo 🧘',{body:'Você terminou sua sessão de hoje.'}); }catch(e){}
+      }
+    }
+  },1000);
+}
+function stopMindfulnessTimer(){
+  clearInterval(App._timerInterval);
+  App.activeTimer=null;
+  renderDay();
+}
+
+/* ----- confete ----- */
+function celebrate(){
+  const canvas = byId('confetti-canvas');
+  canvas.classList.remove('hidden');
+  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+  const ctx = canvas.getContext('2d');
+  const colors=['#52B788','#2D6A4F','#95D5B2','#E0962E','#D9558E','#4A90D9'];
+  const particles = Array.from({length:70},()=>({
+    x: canvas.width/2, y: canvas.height*0.35,
+    vx:(Math.random()-0.5)*9, vy:(Math.random()-1.6)*9,
+    size:4+Math.random()*5, color:colors[Math.floor(Math.random()*colors.length)],
+    rot:Math.random()*360, vrot:(Math.random()-0.5)*12
+  }));
+  let frame=0;
+  function tick(){
+    frame++;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{
+      p.vy+=0.28; p.x+=p.vx; p.y+=p.vy; p.rot+=p.vrot;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle=p.color; ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*0.6);
+      ctx.restore();
+    });
+    if(frame<90){ requestAnimationFrame(tick); }
+    else { canvas.classList.add('hidden'); ctx.clearRect(0,0,canvas.width,canvas.height); }
+  }
+  tick();
+}
+
+/* ----- navegar entre dias ----- */
+function switchDay(n){
+  const todayIdx = actualTodayIndex();
+  if(n>todayIdx) return;
+  App.viewingDayNumber = n;
+  App.expandedPillar = null;
+  renderDay();
+}
+
+/* ============================================================
+   RECEITAS
+============================================================ */
+function currentWeekContext(){
+  const d = getDay(actualTodayIndex());
+  return d ? d.week : 1;
+}
+function renderRecipes(){
+  byId('chip-week').innerHTML = ['todas','1','2'].map(w=>{
+    const label = w==='todas'?'Todas':'Semana '+w;
+    return `<button class="chip ${App.recipeFilterWeek===w?'active':''}" data-action="filter-week" data-week="${w}">${label}</button>`;
+  }).join('');
+  const meals=[['todas','Todas'],['breakfast','Café'],['lunch','Almoço'],['dinner','Jantar'],['snack','Lanche']];
+  byId('chip-meal').innerHTML = meals.map(([v,l])=>
+    `<button class="chip ${App.recipeFilterMeal===v?'active':''}" data-action="filter-meal" data-meal="${v}">${l}</button>`
+  ).join('');
+
+  const favs = App.user.favorites || [];
+  let list = RECIPES.filter(r=>{
+    const weekOk = App.recipeFilterWeek==='todas' || r.week==0 || String(r.week)===App.recipeFilterWeek;
+    const mealOk = App.recipeFilterMeal==='todas' || r.meal===App.recipeFilterMeal;
+    const q = App.recipeSearch.toLowerCase();
+    const searchOk = !q || r.title.toLowerCase().includes(q) || r.ing.some(i=>i[0].toLowerCase().includes(q)) || r.tags.some(t=>t.includes(q));
+    return weekOk && mealOk && searchOk;
+  });
+
+  byId('recipe-grid').innerHTML = list.length ? list.map(r=>`
+    <button class="recipe-card" data-action="recipe-open" data-id="${r.id}">
+      <div class="fav-btn" data-action="recipe-fav" data-id="${r.id}">${favs.includes(r.id)?'❤️':'🤍'}</div>
+      <div class="recipe-thumb" style="background:${mealColor(r.meal)}">${r.emoji}</div>
+      <div class="recipe-body">
+        <h3>${r.title}</h3>
+        <div class="recipe-meta"><span>⏱️ ${r.time} min</span><span>🔥 ${r.cal} cal</span></div>
+        <div class="tag-row">${r.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      </div>
+    </button>
+  `).join('') : `<p style="text-align:center;color:var(--text-soft);padding:30px 0">Nenhuma receita encontrada 🔍</p>`;
+}
+function mealColor(meal){
+  const map={breakfast:'var(--p-alimentacao-bg)',lunch:'var(--verde-bg2)',dinner:'var(--p-sono-bg)',snack:'var(--p-agua-bg)'};
+  return map[meal]||'var(--verde-bg2)';
+}
+
+function openRecipe(id){
+  const r = RECIPES.find(x=>x.id===id); if(!r) return;
+  App.currentRecipeId = id;
+  byId('rm-title').textContent = r.title;
+  const favs = App.user.favorites||[];
+  byId('rm-body').innerHTML = `
+    <div class="recipe-meta" style="margin-bottom:10px">
+      <span>⏱️ ${r.time} min</span><span>🔥 ${r.cal} cal</span><span>${r.emoji}</span>
+    </div>
+    <div class="tag-row" style="margin-bottom:16px">${r.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    <h3 style="font-size:14px;margin-bottom:8px">Ingredientes</h3>
+    <div id="ing-list">${r.ing.map((i,idx)=>`
+      <div class="ing-row" data-action="ing-toggle" data-index="${idx}">
+        <div class="box"></div><span>${i[1]} ${i[2]} de ${i[0]}</span>
+      </div>`).join('')}</div>
+    <h3 style="font-size:14px;margin:18px 0 8px">Modo de Preparo</h3>
+    <p class="instructions-text">${r.instr}</p>
+    <button class="btn btn-primary" style="margin-top:18px" data-action="recipe-fav" data-id="${r.id}">
+      ${favs.includes(r.id)?'❤️ Remover dos favoritos':'🤍 Adicionar aos favoritos'}
+    </button>
+  `;
+  byId('recipe-modal').classList.remove('hidden');
+}
+function toggleIngredient(idx){
+  const row = document.querySelector(`#ing-list .ing-row[data-index="${idx}"]`);
+  if(row) row.classList.toggle('checked');
+}
+async function toggleFavorite(id){
+  if(!App.user.favorites) App.user.favorites=[];
+  const idx = App.user.favorites.indexOf(id);
+  if(idx>=0) App.user.favorites.splice(idx,1); else App.user.favorites.push(id);
+  await dbPut('users',App.user);
+  if(App.activeView==='recipes') renderRecipes();
+  if(!byId('recipe-modal').classList.contains('hidden')) openRecipe(id);
+}
+
+/* ============================================================
+   PROGRESSO
+============================================================ */
+function renderProgress(){
+  const todayIdx = actualTodayIndex();
+  const elapsedDays = App.days.filter(d=>d.dayNumber<=todayIdx);
+  const completedCount = elapsedDays.filter(d=>d.completed).length;
+  const avgPct = elapsedDays.length ? Math.round(elapsedDays.reduce((a,d)=>a+dayOverallPct(d),0)/elapsedDays.length) : 0;
+
+  byId('progress-sub').textContent = `Dia ${todayIdx} de ${App.cycle.dayCount} · Ciclo ${App.cycle.cycleNumber||1}`;
+  byId('progress-stats').innerHTML = `
+    <div class="stat-box"><b>${completedCount}/${elapsedDays.length}</b><span>Dias Completos</span></div>
+    <div class="stat-box"><b>${avgPct}%</b><span>Média Geral</span></div>
+    <div class="stat-box"><b>🔥 ${computeStreak()}</b><span>Sequência</span></div>
+  `;
+
+  drawBarChart(elapsedDays);
+
+  const avgByPillar = {};
+  PILLAR_ORDER.forEach(k=>{
+    const total = elapsedDays.reduce((a,d)=>a+pillarFraction(d.pillars[k]),0);
+    avgByPillar[k] = elapsedDays.length? Math.round((total/elapsedDays.length)*100) : 0;
+  });
+  const sorted = [...PILLAR_ORDER].sort((a,b)=>avgByPillar[b]-avgByPillar[a]);
+  byId('pillar-avg-list').innerHTML = sorted.map(k=>{
+    const meta=PILLAR_META[k];
+    return `<div class="bar-list-row">
+      <div class="pico">${meta.icon}</div>
+      <div class="bartrack"><i style="width:${avgByPillar[k]}%;background:${meta.color}"></i></div>
+      <div class="barval">${avgByPillar[k]}%</div>
+    </div>`;
+  }).join('');
+
+  byId('sabot-list').innerHTML = App.saboteurs.length ? [...App.saboteurs].reverse().map(s=>{
+    const m = SABOTEUR_META[s.type];
+    return `<div class="sabot-item">
+      <div><div class="l">${m.icon} ${m.label}</div><div class="d">Dia ${s.dayNumber} · ${s.trigger||'sem detalhes'}</div></div>
+      <div class="sev-pill">${s.severity}/10</div>
+    </div>`;
+  }).join('') : `<p style="text-align:center;color:var(--text-soft);font-size:13px;padding:10px 0">Nenhum sabotador registrado ainda. Bom sinal! 🎉</p>`;
+}
+
+function drawBarChart(elapsedDays){
+  const canvas = byId('bar-chart');
+  const ctx = canvas.getContext('2d');
+  const w = canvas.parentElement.clientWidth - 32;
+  canvas.width = w; canvas.height = 140;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  if(!elapsedDays.length) return;
+  const barW = Math.min(28, (canvas.width-20)/elapsedDays.length - 6);
+  const gap = (canvas.width-20)/elapsedDays.length;
+  const isDark = document.documentElement.dataset.theme==='dark';
+  elapsedDays.forEach((d,i)=>{
+    const pct = dayOverallPct(d);
+    const h = (pct/100)*100;
+    const x = 10 + i*gap + (gap-barW)/2;
+    const y = 110-h;
+    const grad = ctx.createLinearGradient(0,y,0,110);
+    grad.addColorStop(0,'#52B788'); grad.addColorStop(1,'#2D6A4F');
+    ctx.fillStyle = d.dayNumber===actualTodayIndex() ? grad : (isDark? '#2A4639':'#D4ECE1');
+    roundRectFill(ctx,x,y,barW,h,4);
+    ctx.fillStyle = isDark? '#84988C':'#B0BEC5';
+    ctx.font='9px monospace'; ctx.textAlign='center';
+    ctx.fillText(d.dayNumber, x+barW/2, 124);
+  });
+}
+function roundRectFill(ctx,x,y,w,h,r){
+  if(h<=0) h=1;
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath(); ctx.fill();
+}
+
+/* ----- sabotadores ----- */
+function openSaboteurModal(){
+  byId('sb-type').value='acucar_excessivo';
+  byId('sb-severity').value=5; byId('sb-sev-val').textContent='5';
+  byId('sb-trigger').value=''; byId('sb-response').value='';
+  byId('saboteur-modal').classList.remove('hidden');
+}
+async function saveSaboteur(){
+  const sab = {
+    id:uid(), cycleId:App.cycle.id, dayNumber:App.viewingDayNumber||actualTodayIndex(),
+    date:todayStr(), type:byId('sb-type').value, severity:parseInt(byId('sb-severity').value,10),
+    trigger:byId('sb-trigger').value.trim(), response:byId('sb-response').value.trim(), timestamp:Date.now()
+  };
+  await dbPut('saboteurs',sab);
+  App.saboteurs.push(sab);
+  closeModals();
+  showToast('Sabotador registrado. Cada anotação é um passo de autoconhecimento 💚');
+  renderProgress();
+}
+
+/* ============================================================
+   PERFIL / CONFIGURAÇÕES
+============================================================ */
+function renderProfile(){
+  const todayIdx = actualTodayIndex();
+  byId('profile-card-wrap').innerHTML = `
+    <div class="profile-card">
+      <div class="profile-avatar">${(App.user.name||'?').charAt(0).toUpperCase()}</div>
+      <h3>${App.user.name}</h3>
+      <p>${App.user.email||'Sem e-mail cadastrado'}</p>
+      <div class="profile-cycle-row">
+        <div><b>${todayIdx}/${App.cycle.dayCount}</b>Dia atual</div>
+        <div><b>${App.cycle.cycleNumber||1}</b>Ciclo</div>
+        <div><b>${App.cycle.status==='active'?'Ativo':'Concluído'}</b>Status</div>
+      </div>
+    </div>`;
+  const prefs = App.user.preferences;
+  byId('toggle-notif').classList.toggle('on', !!prefs.notifications);
+  byId('toggle-dark').classList.toggle('on', !!prefs.darkMode);
+  byId('rem-agua').value = prefs.reminderTimes.agua;
+  byId('rem-sono').value = prefs.reminderTimes.sono;
+  byId('rem-movimento').value = prefs.reminderTimes.movimento;
+  byId('rem-alimentacao').value = prefs.reminderTimes.alimentacao;
+  byId('rem-mindfulness').value = prefs.reminderTimes.mindfulness;
+  renderInstallBanner();
+}
+function renderInstallBanner(){
+  const wrap = byId('install-banner-wrap');
+  if(!wrap) return;
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+  if(isStandalone){ wrap.innerHTML=''; return; }
+  if(deferredInstallPrompt){
+    wrap.innerHTML = `<div class="install-banner">
+      <div class="ic">📲</div>
+      <div style="flex:1"><strong>Instale o app</strong><span>Acesso rápido direto da tela inicial</span></div>
+      <button class="btn btn-sm btn-primary" data-action="install-app" style="width:auto">Instalar</button>
+    </div>`;
+  } else if(isIOS){
+    wrap.innerHTML = `<div class="install-banner">
+      <div class="ic">📲</div>
+      <div><strong>Instale no iPhone</strong><span>Toque em Compartilhar 􀈂 → "Adicionar à Tela de Início"</span></div>
+    </div>`;
+  } else { wrap.innerHTML=''; }
+}
+async function installApp(){
+  if(!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  renderInstallBanner();
+}
+
+async function toggleNotifications(){
+  const prefs = App.user.preferences;
+  if(!prefs.notifications && 'Notification' in window){
+    const perm = await Notification.requestPermission();
+    if(perm!=='granted'){ showToast('Permissão de notificação negada pelo navegador'); return; }
+  }
+  prefs.notifications = !prefs.notifications;
+  await dbPut('users',App.user);
+  renderProfile();
+  setupReminderPoll();
+}
+async function toggleDark(){
+  App.user.preferences.darkMode = !App.user.preferences.darkMode;
+  applyDarkMode();
+  await dbPut('users',App.user);
+  renderProfile();
+}
+function applyDarkMode(){
+  document.documentElement.dataset.theme = App.user.preferences.darkMode ? 'dark':'';
+  _cssCache={};
+}
+async function saveReminders(){
+  App.user.preferences.reminderTimes = {
+    agua:byId('rem-agua').value, sono:byId('rem-sono').value, movimento:byId('rem-movimento').value,
+    alimentacao:byId('rem-alimentacao').value, mindfulness:byId('rem-mindfulness').value
+  };
+  await dbPut('users',App.user);
+  showToast('Horários salvos ✓');
+}
+
+function setupReminderPoll(){
+  clearInterval(App.reminderPoll);
+  if(!App.user || !App.user.preferences.notifications) return;
+  App.reminderPoll = setInterval(()=>{
+    if(!('Notification' in window) || Notification.permission!=='granted') return;
+    const now = new Date();
+    const hhmm = String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+    if(now.getSeconds()>5) return;
+    const rt = App.user.preferences.reminderTimes;
+    const msgs = {agua:'💧 Hora de beber água!',sono:'😴 Prepare-se para uma boa noite de sono.',movimento:'🚶 Que tal se movimentar agora?',alimentacao:'🍽️ Hora de uma refeição consciente.',mindfulness:'🧘 Um momento para respirar.'};
+    Object.keys(rt).forEach(k=>{
+      if(rt[k]===hhmm && App.notifiedThisMinute[k]!==hhmm){
+        App.notifiedThisMinute[k]=hhmm;
+        try{ new Notification('Reset Metabólico',{body:msgs[k]}); }catch(e){}
+      }
+    });
+  },4000);
+}
+
+/* ----- ciclo / dados ----- */
+async function startNewCycle(){
+  if(App.cycle){ App.cycle.status='completed'; await dbPut('cycles',App.cycle); }
+  const newCycle = {id:uid(), userId:App.user.id, startDate:todayStr(), dayCount:14, status:'active', cycleNumber:(App.cycle?.cycleNumber||1)+1, createdAt:Date.now()};
+  await dbPut('cycles',newCycle);
+  const days = await generateCycleDays(newCycle);
+  App.user.currentCycleId = newCycle.id;
+  await dbPut('users',App.user);
+  App.cycle=newCycle; App.days=days; App.viewingDayNumber=1;
+  closeModals();
+  setActiveView('day');
+  showToast('Novo ciclo iniciado! Vamos de novo 🌿');
+}
+
+async function exportData(){
+  const data = { user:App.user, cycle:App.cycle, days:App.days, saboteurs:App.saboteurs, exportedAt:new Date().toISOString() };
+  const blob = new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href=url; a.download = 'reset-metabolico-backup-'+todayStr()+'.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+  showToast('Backup exportado ✓');
+}
+async function importDataFromFile(file){
+  try{
+    const text = await file.text();
+    const data = JSON.parse(text);
+    if(!data.user || !data.cycle || !data.days) throw new Error('formato inválido');
+    await dbPut('users',data.user);
+    await dbPut('cycles',data.cycle);
+    for(const d of data.days) await dbPut('days',d);
+    if(data.saboteurs) for(const s of data.saboteurs) await dbPut('saboteurs',s);
+    localStorage.setItem('rm_userId', data.user.id);
+    App.user=data.user; App.cycle=data.cycle; App.days=data.days; App.saboteurs=data.saboteurs||[];
+    App.viewingDayNumber = actualTodayIndex();
+    applyDarkMode();
+    closeModals();
+    setActiveView('day');
+    showToast('Backup restaurado com sucesso! ✓');
+  }catch(e){
+    showToast('Não foi possível ler esse arquivo de backup');
+  }
+}
+async function resetAllData(){
+  if(!confirm('Isso vai apagar TODOS os seus dados deste dispositivo. Essa ação não pode ser desfeita. Continuar?')) return;
+  await dbClearAll();
+  localStorage.removeItem('rm_userId');
+  App.user=null; App.cycle=null; App.days=[]; App.saboteurs=[];
+  setActiveView('landing');
+  showToast('Todos os dados foram apagados');
+}
+
+/* ============================================================
+   MODAIS
+============================================================ */
+function closeModals(){
+  document.querySelectorAll('.modal-overlay').forEach(m=>m.classList.add('hidden'));
+}
+
+/* ============================================================
+   EVENT DELEGATION (ação central)
+============================================================ */
+document.addEventListener('click',async (e)=>{
+  const t = e.target.closest('[data-action]');
+  if(!t) return;
+  const action = t.dataset.action;
+
+  switch(action){
+    case 'go-onboarding':
+      obState.step=1; setActiveView('onboarding'); renderOnboarding(); break;
+    case 'show-restore':
+      byId('restore-modal').classList.remove('hidden'); break;
+    case 'ob-next': obNext(); break;
+    case 'ob-back': obBack(); break;
+    case 'ob-goal': obState.goal=t.dataset.goal; renderOnboarding(); break;
+    case 'ob-finish': await finishOnboarding(); break;
+
+    case 'tab': setActiveView(t.dataset.tab); break;
+
+    case 'switch-day': switchDay(parseInt(t.dataset.day,10)); break;
+    case 'open-pillar':
+      App.expandedPillar = App.expandedPillar===t.dataset.pillar ? null : t.dataset.pillar;
+      renderDay(); break;
+    case 'cup': toggleCup(parseInt(t.dataset.index,10)); break;
+    case 'sono-inc': stepperChange('sono',1); break;
+    case 'sono-dec': stepperChange('sono',-1); break;
+    case 'movimento-inc': stepperChange('movimento',1); break;
+    case 'movimento-dec': stepperChange('movimento',-1); break;
+    case 'mind-inc': stepperChange('mindfulness',1); break;
+    case 'mind-dec': stepperChange('mindfulness',-1); break;
+    case 'meal-toggle': toggleMeal(parseInt(t.dataset.index,10)); break;
+    case 'mind-start-timer': {
+      const day=getDay(App.viewingDayNumber);
+      startMindfulnessTimer(day.pillars.mindfulness.target);
+      break;
+    }
+    case 'mind-stop-timer': stopMindfulnessTimer(); break;
+
+    case 'filter-week': App.recipeFilterWeek=t.dataset.week; renderRecipes(); break;
+    case 'filter-meal': App.recipeFilterMeal=t.dataset.meal; renderRecipes(); break;
+    case 'recipe-open': openRecipe(t.dataset.id); break;
+    case 'recipe-fav': e.stopPropagation(); await toggleFavorite(t.dataset.id); break;
+    case 'ing-toggle': toggleIngredient(parseInt(t.dataset.index,10)); break;
+    case 'modal-close': closeModals(); break;
+
+    case 'open-saboteur': openSaboteurModal(); break;
+    case 'save-saboteur': await saveSaboteur(); break;
+
+    case 'toggle-notif': await toggleNotifications(); break;
+    case 'toggle-dark': await toggleDark(); break;
+    case 'save-reminders': await saveReminders(); break;
+    case 'new-cycle': await startNewCycle(); break;
+    case 'export-data': await exportData(); break;
+    case 'reset-data': await resetAllData(); break;
+    case 'install-app': await installApp(); break;
+  }
+});
+
+document.addEventListener('input',(e)=>{
+  if(e.target.id==='recipe-search'){ App.recipeSearch=e.target.value; renderRecipes(); }
+  if(e.target.id==='sb-severity'){ byId('sb-sev-val').textContent=e.target.value; }
+});
+document.addEventListener('change',async (e)=>{
+  if(e.target.id==='import-file' && e.target.files[0]) await importDataFromFile(e.target.files[0]);
+  if(e.target.id==='restore-file' && e.target.files[0]) await importDataFromFile(e.target.files[0]);
+});
+document.querySelectorAll('.modal-overlay').forEach(m=>{
+  m.addEventListener('click',(e)=>{ if(e.target===m) closeModals(); });
+});
+window.addEventListener('resize',()=>{ if(App.activeView==='progress') renderProgress(); });
+
+/* ============================================================
+   INICIALIZAÇÃO
+============================================================ */
+async function init(){
+  injectManifest();
+  registerServiceWorker();
+  try{
+    App.db = await openDB();
+    const savedId = localStorage.getItem('rm_userId');
+    if(savedId){
+      const user = await dbGet('users',savedId);
+      if(user){
+        App.user = user;
+        applyDarkMode();
+        const cycle = await dbGet('cycles', user.currentCycleId);
+        if(cycle){
+          App.cycle = cycle;
+          App.days = (await dbGetAllByIndex('days','cycleId',cycle.id)).sort((a,b)=>a.dayNumber-b.dayNumber);
+          App.saboteurs = await dbGetAllByIndex('saboteurs','cycleId',cycle.id);
+          App.viewingDayNumber = actualTodayIndex();
+        }
+      }
+    }
+  }catch(err){
+    console.error('Erro ao iniciar banco de dados', err);
+  }
+  byId('loading-screen').classList.add('hidden');
+  if(App.user && App.cycle){
+    setActiveView('day');
+    setupReminderPoll();
+  } else {
+    setActiveView('landing');
+  }
+}
+init();
+
+})();
+</script>
+</body>
+</html>
